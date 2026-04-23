@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seu Salão</title>
+
+<style>
+
+/* RESET */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0e0e0e;
+}
+
+/* HERO */
+.hero {
+  width: 100%;
+  height: 420px;
+  background: url('hero.jpg.png') center/cover no-repeat;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, #0e0e0e);
+}
+
+/* CARD PRINCIPAL */
+.container {
+  background: #f5f1ee;
+  margin-top: -80px; /* mais suave (antes estava cortando) */
+  border-radius: 30px 30px 0 0;
+  padding: 30px 20px;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  position: relative;
+}
+
+/* ÍCONE CENTRAL */
+.logo-top {
+  width: 60px;
+  height: 60px;
+  background: #5a2d16;
+  border-radius: 50%;
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid #f5f1ee;
+}
+
+/* TEXTO */
+h1 {
+  margin-top: 40px;
+  color: #5a2d16;
+  font-size: 28px;
+}
+
+p {
+  color: #555;
+  font-size: 14px;
+}
+
+/* BOTÕES */
+.btn-img {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+}
+
+.btn-img img {
+  width: 100%;
+  border-radius: 18px;
+  display: block;
+  transition: 0.3s;
+}
+
+/* EFEITO HOVER */
+.btn-img:hover img {
+  transform: scale(1.03);
+}
+
+/* EFEITO CLIQUE */
+.btn-img:active img {
+  transform: scale(0.98);
+}
+
+/* CORES */
+.whatsapp { background: #25D366; }
+.instagram { background: linear-gradient(45deg, #ff7a00, #ff0066); }
+.maps { background: #2d6cdf; }
+.parceiros { background: linear-gradient(45deg, #5a2d16, #8b5a2b); }
+
+/* AVALIAÇÃO */
+.reviews-section {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f5f1ee;
+  border-radius: 20px;
+}
+
+.reviews-section h2 {
+  margin-bottom: 5px;
+  color: #442300;
+}
+
+.nota {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+/* CARROSSEL */
+.carousel {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+}
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+/* CARD */
+.reviews-section {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f5f1ee;
+  border-radius: 20px;
+}
+
+.reviews-section h2 {
+  color: #442300;
+}
+
+.nota {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+/* WRAPPER */
+.carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* CARROSSEL */
+.carousel {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 10px;
+}
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+/* CARD */
+.review-card {
+  min-width: 260px;
+  background: #fff;
+  padding: 15px;
+  border-radius: 15px;
+  flex-shrink: 0;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.review-card h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: #442300;
+}
+
+.review-card p {
+  font-size: 13px;
+  color: #555;
+}
+
+/* SETAS */
+.arrow {
+  background: #fff;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  z-index: 2;
+}
+
+.left {
+  position: absolute;
+  left: -10px;
+}
+
+.right {
+  position: absolute;
+  right: -10px;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .arrow {
+    display: none; /* no celular usa arrastar */
+  }
+}
+
+.parceiros-section {
+  margin-top: 20px;
+  background: #fff;
+  padding: 15px;
+  border-radius: 15px;
+}
+
+.parceiros-section h3 {
+  text-align: center;
+  color: #442300;
+  margin-bottom: 15px;
+}
+
+/* GRID DE LOGOS */
+.parceiros-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* LOGOS */
+.parceiros-grid a {
+  display: block;
+  background: #f5f1ee;
+  border-radius: 12px;
+  padding: 8px;
+  transition: 0.3s;
+}
+
+.parceiros-grid a:hover {
+  transform: scale(1.05);
+}
+
+.parceiros-grid img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero"></div>
+
+<!-- CONTEÚDO -->
+<div class="container">
+
+  <div class="logo-top"></div>
+
+  <h1>Seu Salão</h1>
+  <p>Beleza, autoestima e transformação ✨</p>
+
+  <a href="https://wa.me/SEUNUMERO" class="btn-img">
+  <img src="BANNER DIGITAL PRINT.jpg" alt="WhatsApp">
+</a>
+
+<a href="https://instagram.com/SEUINSTAGRAM" class="btn-img">
+  <img src="btn-instagram.png" alt="Instagram">
+</a>
+
+<a href="https://maps.google.com" class="btn-img">
+  <img src="btn-maps.png" alt="Localização">
+</a>
+
+  <div class="reviews-section">
+
+  <h2>⭐ Avaliação no Google</h2>
+  <p class="nota">★★★★★ 4.9 • Baseado em 120 avaliações</p>
+
+  <div class="carousel-wrapper">
+
+    <button class="arrow left" onclick="scrollCarousel(-1)">❮</button>
+
+    <div class="carousel" id="carousel">
+
+      <div class="review-card">
+        <h3>Mariana Silva ⭐⭐⭐⭐⭐</h3>
+        <p>Simplesmente amei! Atendimento impecável e resultado melhor do que eu esperava. Já virei cliente fiel ❤️</p>
+      </div>
+
+      <div class="review-card">
+        <h3>Juliana Costa ⭐⭐⭐⭐⭐</h3>
+        <p>Profissionais super atenciosos, ambiente lindo e confortável. Meu cabelo ficou perfeito!</p>
+      </div>
+
+      <div class="review-card">
+        <h3>Camila Rocha ⭐⭐⭐⭐⭐</h3>
+        <p>Melhor salão da região! Pontualidade, qualidade e um atendimento diferenciado.</p>
+      </div>
+
+      <div class="review-card">
+        <h3>Fernanda Alves ⭐⭐⭐⭐⭐</h3>
+        <p>Fiz luzes e hidratação, resultado incrível! Super recomendo 😍</p>
+      </div>
+
+      <div class="review-card">
+        <h3>Patrícia Lima ⭐⭐⭐⭐⭐</h3>
+        <p>Ambiente aconchegante e equipe maravilhosa. Me senti valorizada do início ao fim.</p>
+      </div>
+
+    </div>
+
+    <button class="arrow right" onclick="scrollCarousel(1)">❯</button>
+
+  </div>
+
+</div>
+
+</body>
+
+<script>
+function scrollCarousel(direction) {
+  const carousel = document.getElementById("carousel");
+  const scrollAmount = 280;
+
+  carousel.scrollBy({
+    left: direction * scrollAmount,
+    behavior: "smooth"
+  });
+}
+</script>
+
+</html>
